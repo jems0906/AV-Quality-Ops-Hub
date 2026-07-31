@@ -1,0 +1,262 @@
+:root {
+  --bg: #0a0f1f;
+  --bg-soft: #131a30;
+  --panel: linear-gradient(180deg, rgba(27, 38, 68, 0.95) 0%, rgba(20, 28, 52, 0.95) 100%);
+  --ink: #ecf2ff;
+  --muted: #b5c2e0;
+  --accent: #4cc9f0;
+  --accent-soft: #8bd3dd;
+  --warn: #f6bd60;
+  --critical: #ef476f;
+  --border: rgba(176, 191, 240, 0.26);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 85% 12%, rgba(76, 201, 240, 0.15), transparent 34%),
+    radial-gradient(circle at 10% 20%, rgba(239, 71, 111, 0.12), transparent 30%),
+    linear-gradient(140deg, #070b17 0%, #10172b 45%, #090f1d 100%);
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-end;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(22, 34, 61, 0.95), rgba(18, 26, 46, 0.95));
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--accent-soft);
+}
+
+.subtitle {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.refresh {
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  background: rgba(76, 201, 240, 0.14);
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.panel,
+.stat-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(150px, 1fr));
+  gap: 0.9rem;
+}
+
+.stat-card {
+  padding: 0.9rem;
+}
+
+.stat-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.stat-card h3 {
+  margin: 0.4rem 0 0;
+  font-size: 1.7rem;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.panel {
+  padding: 0.95rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.chart-panel {
+  min-height: 335px;
+}
+
+.pie-chart-shell {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+}
+
+.pie-chart-shell .recharts-responsive-container {
+  width: 100%;
+}
+
+.pie-chart-shell .recharts-wrapper {
+  overflow: visible;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1300px;
+}
+
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid rgba(190, 203, 245, 0.18);
+  padding: 0.55rem;
+  vertical-align: top;
+}
+
+tr.active-row {
+  background: rgba(76, 201, 240, 0.14);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  background: rgba(10, 15, 31, 0.68);
+  color: var(--ink);
+  border: 1px solid rgba(153, 171, 228, 0.33);
+  border-radius: 9px;
+  padding: 0.45rem;
+}
+
+textarea {
+  min-height: 86px;
+}
+
+.inline-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.inline-form button,
+.panel button {
+  background: rgba(76, 201, 240, 0.2);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+
+.list-block {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.list-block li {
+  background: rgba(7, 11, 24, 0.44);
+  border: 1px solid rgba(176, 191, 240, 0.2);
+  border-radius: 10px;
+  padding: 0.6rem;
+}
+
+.sop-title-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ai-result {
+  margin-top: 0.8rem;
+  border: 1px solid rgba(76, 201, 240, 0.36);
+  border-radius: 10px;
+  padding: 0.7rem;
+  background: rgba(8, 18, 39, 0.7);
+}
+
+.error-box {
+  padding: 0.7rem;
+  border-radius: 10px;
+  background: rgba(239, 71, 111, 0.18);
+  border: 1px solid rgba(239, 71, 111, 0.6);
+}
+
+.center-panel {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.microcopy {
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.review-grid {
+  grid-template-columns: repeat(3, minmax(250px, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(150px, 1fr));
+  }
+
+  .panel-grid,
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
